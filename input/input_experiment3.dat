@@ -1,0 +1,75 @@
+# ===========================
+# CORE16 Experiment
+# ===========================
+
+core_name = "core16"
+j3_mode = "window"
+window_N = 10
+bt_exp = 2760.0
+
+# Public package: keep this as None when only variable inputs are available.
+# To use an experimental pressure file, set ARQ_DP_EXP to a local file with
+# columns "Tempo (s)" and "Pressão (MPa)".
+ARQ_DP_EXP  = None
+# Options: "raw", "moving_average", "precomputed_moving_average".
+dp_processing = "raw"
+dp_smoothing_window = 150
+ARQ_BREAK   = "input/core16/breakthroughCORE16.dat"
+NPZ_PARETO  = "resultados/core16_20251203_184540/pareto_solutions.npz"
+OUT_DIR     = "results"
+
+Swc              = 0.4
+Sgr              = 0.293
+vw               = 1.45e-5
+phi              = 0.1548
+mi_w             = 0.5e-3
+mi_g             = 0.02112e-3
+permeabilidade   = 2.7e-13
+L                = 0.1486
+d                = 0.0382
+tf               = 52234.0
+
+beta_g           = 1.0e-20
+rhog_0           = 42.0
+rhow             = 987.44
+g                = 0.0
+
+A_core           = 0.0011457
+A_piston         = 0.00202683
+q_in             = "auto"
+
+h_t              = 100.0
+NVOL             = 100
+Pg_teste         = 10e6
+modelo_compressibilidade = 4
+P_entry          = 0.0
+n_pc             = 4.0
+sigma_wg         = 0.03
+
+percentiles = [0.0, 10850.00, 21371.00, 28609.00, 36628.00, 47141.00, 52234.00]
+fg_labels   = [0.50, 0.60, 0.70, 0.75, 0.80, 0.90]
+objective_window_mode = "full"
+breakthrough_eps = 1.5e-9
+breakthrough_min_points = 5
+profile_plot_t_max = 20000.0
+profile_plot_dt = 2000.0
+j3_weights = [0.0, 0.1, 1.0, 1.0, 1.0, 0.2]
+dp_preprocess_mode = "repeat_segment"
+dp_keep_prefix = 3570
+dp_repeat_start = 4407
+dp_repeat_end = 4500
+dp_repeat_count = 10
+dp_keep_suffix_from = 4500
+
+PESOS  = [0.8, 0.1, 0.1]
+METODO = "sum"
+
+PLOT_MULTI_WEIGHTS = True
+MULTI_WEIGHTS = [
+    [0.60, 0.25, 0.15],
+    [0.50, 0.30, 0.20],
+    [0.34, 0.33, 0.33],
+    [0.25, 0.50, 0.25],
+    [0.20, 0.30, 0.50]
+]
+MAX_MULTI_CURVES = 5
